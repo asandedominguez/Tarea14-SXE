@@ -1,1 +1,148 @@
-# Tarea14-SXE
+# Tarea14-SXE - Los datos por dentro
+
+## <u>Adrián Sande Domínguez</u>
+
+### EJERCICIO 1. COPIA Y RESTAURACIÓN. captura del gestor con demo y demo_rest en la lista, y captura del recuento en las dos bases. Las copias no se suben al repositorio.
+
+**Restauración de la base de datos desde una copia de demo:**
+
+![Captura desde 2026-12-03 11-50-13.png](CAPTURAS-SXE-TAREA14/Captura%20desde%202026-12-03%2011-50-13.png)
+
+![Captura desde 2026-12-03 11-50-56.png](CAPTURAS-SXE-TAREA14/Captura%20desde%202026-12-03%2011-50-56.png)
+
+**Comprobación de que tiene los mismos módulos**:
+
+![Captura desde 2026-12-03 11-53-19.png](CAPTURAS-SXE-TAREA14/Captura%20desde%202026-12-03%2011-53-19.png)
+
+de esta forma se demuestra que la copia esta bien hecha desde demo.
+
+Se accedió a pgAdmin -> Agregar un nuevo servidor
+
+![Captura desde 2026-12-03 11-56-30.png](CAPTURAS-SXE-TAREA14/Captura%20desde%202026-12-03%2011-56-30.png)
+
+En general se puso el nombre del gestor de las bases de datos.
+
+Conexión se rellena con los parametros que se ven en pantalla:
+
+![Captura desde 2026-12-03 13-04-44.png](CAPTURAS-SXE-TAREA14/Captura%20desde%202026-12-03%2013-04-44.png)
+
+Ya estarán las bases en el pgAdmin. **Gestor con demo y demo_rest**
+
+![Captura desde 2026-12-03 13-06-48.png](CAPTURAS-SXE-TAREA14/Captura%20desde%202026-12-03%2013-06-48.png)
+
+en demo y demo_rest se accedió a la pantalla de inserción de sentencias SQL y se ejecutó la siguiente. **Recuento en las bases de datos**:
+
+![Captura desde 2026-12-03 13-08-24.png](CAPTURAS-SXE-TAREA14/Captura%20desde%202026-12-03%2013-08-24.png)
+
+![Captura desde 2026-12-03 13-10-22.png](CAPTURAS-SXE-TAREA14/Captura%20desde%202026-12-03%2013-10-22.png)
+
+SQL:
+
+SELECT 'contactos' AS que, count(*) FROM res_partner
+UNION ALL SELECT 'facturas', count(*) FROM account_move WHERE move_type <> 'entry'
+UNION ALL SELECT 'adjuntos', count(*) FROM ir_attachment;
+
+### EJERCICIO 2. CONSULTAS. Las capturas de la ejecución en pgadmin donde se vea la consulta y el resultado de la misma, además de cada consulta y de la vista. La captura de la lista agrupada de Odoo junto al resultado de C2. Nombra tres tablas con las que se relaciona account_move (míralo en la pestaña SQL de la tabla en pgAdmin) e indica qué columna enlaza una persona con su empresa.
+
+**1º Consulta:**
+
+![Captura desde 2026-12-10 10-28-20.png](CAPTURAS-SXE-TAREA14/Captura%20desde%202026-12-10%2010-28-20.png)
+
+SQL: 
+
+select persona_contacto.name as contacto,nombre_empresa.name
+as empresa,pais_empresa.name as pais from res_partner as persona_contacto
+left join res_partner
+as nombre_empresa on persona_contacto.parent_id = nombre_empresa.id
+left join res_country
+as pais_empresa on nombre_empresa.country_id = pais_empresa.id
+where persona_contacto.is_company = false order by nombre_empresa.name
+
+**2º Consulta**
+
+![Captura desde 2026-12-10 13-07-20.png](CAPTURAS-SXE-TAREA14/Captura%20desde%202026-12-10%2013-07-20.png)
+
+SQL:
+
+select nombre.name as nombre,
+count(factura.id) as numero_factura,
+sum(factura.amount_untaxed) as total_sin_iva,
+sum(factura.amount_total) as total_iva,
+current_date - MAX(factura.invoice_date) as dias
+from account_move as factura
+left join res_partner as nombre on factura.partner_id = nombre.id
+where factura.move_type = 'out_invoice'
+and factura.state = 'posted'
+and nombre.id is not null
+group by nombre.id, nombre.name
+having count(factura.id) > 2
+order by numero_factura desc;
+
+**3º Consulta:**
+
+![Captura desde 2026-12-10 13-12-33.png](CAPTURAS-SXE-TAREA14/Captura%20desde%202026-12-10%2013-12-33.png)
+
+SQL:
+
+select empresa.name as nombre
+from res_partner as empresa
+where empresa.is_company = true
+and not exists (select 1 from account_move as factura
+where factura.partner_id = empresa.id
+and factura.move_type in ('out_invoice', 'in_invoice'));
+
+**4º Consulta:**
+
+![Captura desde 2026-12-10 13-16-31.png](CAPTURAS-SXE-TAREA14/Captura%20desde%202026-12-10%2013-16-31.png)
+
+SQL:
+
+select producto.default_code as referencia, producto.name->>'es_ES' as nombre,
+producto.list_price as precio_venta from product_template as producto
+where producto.active = true order by producto.list_price desc;
+
+**2º Consulta en Odoo - Ambos coinciden en sus valores**
+
+![Captura desde 2026-12-10 13-40-15.png](CAPTURAS-SXE-TAREA14/Captura%20desde%202026-12-10%2013-40-15.png)
+
+**Consulta 2 creada como vista:**
+
+![Captura desde 2026-12-10 13-55-20.png](CAPTURAS-SXE-TAREA14/Captura%20desde%202026-12-10%2013-55-20.png)
+
+SQL:
+
+CREATE OR REPLACE VIEW v_mejores_clientes AS
+select nombre.name as nombre,
+count(factura.id) as numero_factura,
+sum(factura.amount_untaxed) as total_sin_iva,
+sum(factura.amount_total) as total_iva,
+current_date - MAX(factura.invoice_date) as dias
+from account_move as factura
+left join res_partner as nombre on factura.partner_id = nombre.id
+where factura.move_type = 'out_invoice'
+and factura.state = 'posted'
+and nombre.id is not null
+group by nombre.id, nombre.name
+having count(factura.id) > 2
+order by numero_factura desc;
+;
+SELECT * FROM v_mejores_clientes WHERE total_iva > 20000;
+
+### EJERCICIO 3. MODIFICACIÓN. las sentencias necesarias para llevar a cabo este apartado, con capturas del resultado, del error de clave foránea y de la ficha modificada en Odoo Explica en el README, en dos o tres líneas, por qué PostgreSQL rechaza la inserción y por qué no conviene modificar facturas por SQL
+
+**Creación de vistas_comerciales:**
+
+![Captura desde 2026-12-10 14-09-49.png](CAPTURAS-SXE-TAREA14/Captura%20desde%202026-12-10%2014-09-49.png)
+
+**Inserción de la primera vista:**
+
+![Captura desde 2026-12-10 14-29-11.png](CAPTURAS-SXE-TAREA14/Captura%20desde%202026-12-10%2014-29-11.png)
+
+### EJERCICIO 4. RENDIMIENTO. captura de docker stats mientras se crea la tabla y de los dos EXPLAIN ANALYZE. En el README:
+### ● Una tabla con el tipo de recorrido y el Execution Time, sin índice y con índice;
+### ● Cuánto tardaron R1 y el CREATE INDEX (pgAdmin lo indica abajo al terminar cada sentencia);
+### ● Una conclusión de dos líneas: ¿qué contenedor consumió más CPU y memoria durante la carga y qué cuesta tener un índice?
+
+### INCIDENCIAS
+
+### DECLRACIÓN DE USO DE IA
