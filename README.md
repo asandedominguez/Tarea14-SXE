@@ -230,6 +230,14 @@ update res_partner set email = replace
 
 ![10.png](CAPTURAS-SXE-TAREA14/10.png)
 
+**Por qué PostgreSQL rechaza la inserción:**
+
+Rechaza la inserción porque la columna cliente_id está enlazada como clave foránea a la tabla de contactos, y como no existe ningún cliente con el id que se intentó insertar, la base de datos bloquea el registro para evitar que queden datos sueltos que no apunten a ningún elemento. La clave foranea comprueba que el id introducido exista en la tabla original, bloquenado la inserción si no es así.
+
+**Por qué no conviene modificar facturas por SQL**
+
+Porque se saltarían las reglas que añade Odoo de forma automática al modificarlas desde la interfaz; de esta forma, esos procesos no se ejecutan y la contabilidad queda descuadrada o con errores.
+
 ### EJERCICIO 4. RENDIMIENTO. captura de docker stats mientras se crea la tabla y de los dos EXPLAIN ANALYZE. En el README:
 ### ● Una tabla con el tipo de recorrido y el Execution Time, sin índice y con índice;
 ### ● Cuánto tardaron R1 y el CREATE INDEX (pgAdmin lo indica abajo al terminar cada sentencia);
