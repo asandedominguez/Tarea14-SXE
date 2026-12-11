@@ -256,7 +256,13 @@ update res_partner set email = replace
 ![18.png](CAPTURAS-SXE-TAREA14/18.png)
 
 ### INCIDENCIAS
- 
+
+| Error                                | Causa                                                                                        | Solución                                                                                                                                 |
+|--------------------------------------|----------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------|
+| Errores de sintaxis en las consultas | Instrucciones mal escritas/Falta de ;                                                        | Revisar bien la instruccion completas y consultar la sintaxis de los ficheros mostrados en la práctica/Sintaxis básica mostrada por la IA |
+| Ejecutar las instrucciones en la base de datos incorrecta | No revisar en que ventana esta abierta la Query Tool                                         | Verificar la base de datos en la que se esta haciendo, y si es necesario abrir otra Query Tool para que corresponda con la correcta |
+| Consulta devuelve mas de una fila | Algunas subconsultas devolvían más de un resultado al no limitar cuantos registros podía dar | Añadir la utilidad limit = 1 que hace esto mismo |
+
 ### DECLARACIÓN DE USO DE IA
 
 Durante todo el desarrollo de esta práctica he utilizado la IA "Gemini" para comprender los procedimientos que tenía que realizar y cómo guía y apoyo para crear las consultas que pedían los enunciados. En los siguientes puntos se explicará con más profundidad cuál fue el uso concreto y otros de esta herramienta.
