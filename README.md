@@ -32,8 +32,6 @@ Ya estarán las bases en el pgAdmin. **Gestor con demo y demo_rest**
 
 en demo y demo_rest se accedió a la pantalla de inserción de sentencias SQL y se ejecutó la siguiente. **Recuento en las bases de datos**:
 
-![Captura desde 2026-12-03 13-08-24.png](CAPTURAS-SXE-TAREA14/Captura%20desde%202026-12-03%2013-08-24.png)
-
 ![Captura desde 2026-12-03 13-10-22.png](CAPTURAS-SXE-TAREA14/Captura%20desde%202026-12-03%2013-10-22.png)
 
 SQL:
@@ -107,25 +105,25 @@ where producto.active = true order by producto.list_price desc;
 
 **Consulta 2 creada como vista:**
 
-![Captura desde 2026-12-10 13-55-20.png](CAPTURAS-SXE-TAREA14/Captura%20desde%202026-12-10%2013-55-20.png)
+![vista.png](CAPTURAS-SXE-TAREA14/vista.png)
 
 SQL:
 
 CREATE OR REPLACE VIEW v_mejores_clientes AS
-select nombre.name as nombre,
+SELECT nombre.name as nombre,
 count(factura.id) as numero_factura,
 sum(factura.amount_untaxed) as total_sin_iva,
 sum(factura.amount_total) as total_iva,
-current_date - MAX(factura.invoice_date) as dias
+current_date - max(factura.invoice_date) as dias
 from account_move as factura
-left join res_partner as nombre on factura.partner_id = nombre.id
+left join res_partner as nombre
+on factura.partner_id = nombre.id
 where factura.move_type = 'out_invoice'
 and factura.state = 'posted'
 and nombre.id is not null
 group by nombre.id, nombre.name
-having count(factura.id) > 2
-order by numero_factura desc;
-;
+having count(factura.id) > 2;
+
 SELECT * FROM v_mejores_clientes WHERE total_iva > 20000;
 
 Con la columna accont_move seleccionada se accedió en el siguiente menú a SQL:
@@ -144,47 +142,85 @@ Con la columna accont_move seleccionada se accedió en el siguiente menú a SQL:
 
 ![Captura desde 2026-12-11 10-00-14.png](CAPTURAS-SXE-TAREA14/Captura%20desde%202026-12-11%2010-00-14.png)
 
-**Columna que enlaza una persona y una empresa:**
-
-![Captura desde 2026-12-11 10-05-12.png](CAPTURAS-SXE-TAREA14/Captura%20desde%202026-12-11%2010-05-12.png)
-
 ### EJERCICIO 3. MODIFICACIÓN. las sentencias necesarias para llevar a cabo este apartado, con capturas del resultado, del error de clave foránea y de la ficha modificada en Odoo Explica en el README, en dos o tres líneas, por qué PostgreSQL rechaza la inserción y por qué no conviene modificar facturas por SQL
 
-**Creación de vistas_comerciales:**
+**Creación de visitas_comerciales:**
 
 ![Captura desde 2026-12-10 14-09-49.png](CAPTURAS-SXE-TAREA14/Captura%20desde%202026-12-10%2014-09-49.png)
+
+create table visitas_comerciales (id serial primary key,
+cliente_id integer references res_partner(id),
+fecha_visita date,
+resumen varchar(200),
+pedido_conseguido boolean default false
+);
 
 **Inserción de la 1º vista:**
 
 ![Captura desde 2026-12-10 14-29-11.png](CAPTURAS-SXE-TAREA14/Captura%20desde%202026-12-10%2014-29-11.png)
 
+insert into visitas_comerciales (cliente_id, fecha_visita, resumen,
+pedido_conseguido) values ((select id
+from res_partner where name = 'OpenWood' limit 1), '10-05-2026',
+'visita de cliente prestigioso', false)
+
 **Inserción de la 2º vista:**
 
 ![3.png](CAPTURAS-SXE-TAREA14/3.png)
+
+insert into visitas_comerciales
+(cliente_id, fecha_visita, resumen, pedido_conseguido)
+values ((select id from res_partner
+where name = 'Acme Corporation' limit 1),
+'12-06-2026', 'presentación de la nueva marca', false)
 
 **Inserción de la 3º vista:**
 
 ![4.png](CAPTURAS-SXE-TAREA14/4.png)
 
+insert into visitas_comerciales
+(cliente_id, fecha_visita, resumen, pedido_conseguido)
+values ((select id from res_partner
+where name = 'LightsUp' limit 1),
+'1-08-2026', 'negociación de presupuesto', false)
+
 **Update:**
 
 ![5.png](CAPTURAS-SXE-TAREA14/5.png)
+
+update visitas_comerciales set pedido_conseguido = true where cliente_id = (
+select id from res_partner where name = 'Acme Corporation'
+and is_company = true limit 1);
 
 **Delete:**
 
 ![6.png](CAPTURAS-SXE-TAREA14/6.png)
 
+delete from visitas_comerciales where cliente_id = (select id from
+res_partner where name = 'OpenWood' limit 1 );
+
 **Insert con id no apto y error:**
 
 ![7.png](CAPTURAS-SXE-TAREA14/7.png)
+
+insert into visitas_comerciales (cliente_id, fecha_visita, resumen,
+pedido_conseguido) values (676767, '2026-06-12',
+'prueba', false);
 
 **Empresa Azure para modificar su dominio:**
 
 ![8.png](CAPTURAS-SXE-TAREA14/8.png)
 
+select id, name, is_company, parent_id, email from res_partner
+where name = 'Azure Interior' or parent_id = (select id from res_partner
+where name = 'Azure Interior' and is_company = true limit 1);
+
 **Dominio modíficado:**
 
 ![9.png](CAPTURAS-SXE-TAREA14/9.png)
+
+update res_partner set email = replace
+(email, '@example.com', '@azure-nuevo.es') where id = 15 or parent_id = 15;
 
 **Confirmación en Odoo**
 
@@ -211,11 +247,11 @@ Con la columna accont_move seleccionada se accedió en el siguiente menú a SQL:
 
 ![15.png](CAPTURAS-SXE-TAREA14/15.png)
 
-**Busca con índice:**
+**Creación del índice índice:**
 
 ![16.png](CAPTURAS-SXE-TAREA14/16.png)
 
-**Busca sin índice**
+**Busca con índice**
 
 ![18.png](CAPTURAS-SXE-TAREA14/18.png)
 
