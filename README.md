@@ -128,6 +128,16 @@ order by numero_factura desc;
 ;
 SELECT * FROM v_mejores_clientes WHERE total_iva > 20000;
 
+Con la columna accont_move seleccionada se accedió en el siguiente menú a SQL:
+
+![11.png](CAPTURAS-SXE-TAREA14/11.png)
+
+**3 tablas con las que se relenaciona:**
+
+![Captura desde 2026-12-11 10-00-14.png](CAPTURAS-SXE-TAREA14/Captura%20desde%202026-12-11%2010-00-14.png)
+
+**Columna que enlaza una persona son una empresa:**
+
 ### EJERCICIO 3. MODIFICACIÓN. las sentencias necesarias para llevar a cabo este apartado, con capturas del resultado, del error de clave foránea y de la ficha modificada en Odoo Explica en el README, en dos o tres líneas, por qué PostgreSQL rechaza la inserción y por qué no conviene modificar facturas por SQL
 
 **Creación de vistas_comerciales:**
@@ -137,6 +147,8 @@ SELECT * FROM v_mejores_clientes WHERE total_iva > 20000;
 **Inserción de la primera vista:**
 
 ![Captura desde 2026-12-10 14-29-11.png](CAPTURAS-SXE-TAREA14/Captura%20desde%202026-12-10%2014-29-11.png)
+
+****
 
 ### EJERCICIO 4. RENDIMIENTO. captura de docker stats mientras se crea la tabla y de los dos EXPLAIN ANALYZE. En el README:
 ### ● Una tabla con el tipo de recorrido y el Execution Time, sin índice y con índice;
