@@ -267,6 +267,25 @@ Porque se saltarían las reglas que añade Odoo de forma automática al modifica
 
 ![18.png](CAPTURAS-SXE-TAREA14/18.png)
 
+**Tabla con el tipo de recorrido:**
+
+| Escenario  | Tipo de recorrido                    | Execution Time          |
+|:-----------|:-------------------------------------|:----------|
+| Sin índice | Parallel Seq Scan                    | 82.103 ms |
+| Con índice | Bitmap Heap Scan / Bitmap Index Scan | 0.287 ms  |
+
+**Cuánto tardaron R1 y el CREATE INDEX**
+
+**- Creación y carga de 5 millones de filas:** ~5-6 segundos (5 secs 420 msec aproximadamente)(consultar punto 4 de la declaración de uso de IA).
+
+**- Creación del índice:** 1 secs 891 ms
+
+**Conclusión:**
+
+**Conclusión:**
+
+El contenedor que más recursos consumió durante la carga fue odoo19-db-1, alcanzando un 92,41% de uso de CPU, y 270,8 MiB de RAM. Aunque los índices aceleran mucho las búsquedas, mantenerlos ocupa mucho espacio y memoria, y afecta a la velocidad de las operaciones, ya que el índice se tiene que modificar cada vez que se actualiza un dato.
+
 ### INCIDENCIAS
 
 | Error                                | Causa                                                                                        | Solución                                                                                                                                 |
@@ -284,3 +303,5 @@ Durante todo el desarrollo de esta práctica he utilizado la IA "Gemini" para co
 2 -> Consultas del ejercicio 2. Le consulté el funcionamiento de los comandos facilitados, cómo es su sintaxis y cómo implementarla de manera sencilla para tomar esas estructuras de referencia en los ejercicios. **PROMPT:** Tengo que hacer una consulta SQL de ... (sin darle el enunciado, simplemente explicando el objetivo). Tengo que utilizar las siguientes herramientas ... (las establecidas en el ejercicio). Dime cual es su funcionamiento y su sintaxis para poder implementarla en el ejercicio sin darme la resolución, simplemente que funcione como guía sencilla para poder completar el ejercicio.
 
 3 -> Entender la información que se mostraba. Me apoyé en ella para entender los mensajes de error que me enseñaba pgAdmin, y comprender las sentencias puestas en las instrucciones de la práctica y saber que estaba haciendo en cada momento. **PROMPT:** Tengo la siguiente sentencia ... ¿Cuál es su labor, y como funciona cada elemento? | Me ha salido el siguiente mensaje de error al realizar esta sentencia ... ¿Qué significa?
+
+4 -> Tiempo de carga de las 5 millones de filas. En la captura de pantalla no se muestra y yo no me acuerdo de la cifra, así que en base a la información mostrada del docker stats le consulté a la IA cúal fue el tiempo aproximadamente.
