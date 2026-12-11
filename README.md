@@ -255,7 +255,14 @@ update res_partner set email = replace
 
 ![18.png](CAPTURAS-SXE-TAREA14/18.png)
 
-
 ### INCIDENCIAS
+ 
+### DECLARACIÓN DE USO DE IA
 
-### DECLRACIÓN DE USO DE IA
+Durante todo el desarrollo de esta práctica he utilizado la IA "Gemini" para comprender los procedimientos que tenía que realizar y cómo guía y apoyo para crear las consultas que pedían los enunciados. En los siguientes puntos se explicará con más profundidad cuál fue el uso concreto y otros de esta herramienta.
+
+1 -> Correcciones ortográficas y de comprensión en el Readme.
+
+2 -> Consultas del ejercicio 2. Le consulté el funcionamiento de los comandos facilitados, cómo es su sintaxis y cómo implementarla de manera sencilla para tomar esas estructuras de referencia en los ejercicios. **PROMPT:** Tengo que hacer una consulta SQL de ... (sin darle el enunciado, simplemente explicando el objetivo). Tengo que utilizar las siguientes herramientas ... (las establecidas en el ejercicio). Dime cual es su funcionamiento y su sintaxis para poder implementarla en el ejercicio sin darme la resolución, simplemente que funcione como guía sencilla para poder completar el ejercicio.
+
+3 -> Entender la información que se mostraba. Me apoyé en ella para entender los mensajes de error que me enseñaba pgAdmin, y comprender las sentencias puestas en las instrucciones de la práctica y saber que estaba haciendo en cada momento. **PROMPT:** Tengo la siguiente sentencia ... ¿Cuál es su labor, y como funciona cada elemento? | Me ha salido el siguiente mensaje de error al realizar esta sentencia ... ¿Qué significa?
