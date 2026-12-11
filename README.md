@@ -140,22 +140,85 @@ Con la columna accont_move seleccionada se accedió en el siguiente menú a SQL:
 
 ![Captura desde 2026-12-11 10-05-12.png](CAPTURAS-SXE-TAREA14/Captura%20desde%202026-12-11%2010-05-12.png)
 
+**3 tablas que se relacionan con account_move:**
+
+![Captura desde 2026-12-11 10-00-14.png](CAPTURAS-SXE-TAREA14/Captura%20desde%202026-12-11%2010-00-14.png)
+
+**Columna que enlaza una persona y una empresa:**
+
+![Captura desde 2026-12-11 10-05-12.png](CAPTURAS-SXE-TAREA14/Captura%20desde%202026-12-11%2010-05-12.png)
+
 ### EJERCICIO 3. MODIFICACIÓN. las sentencias necesarias para llevar a cabo este apartado, con capturas del resultado, del error de clave foránea y de la ficha modificada en Odoo Explica en el README, en dos o tres líneas, por qué PostgreSQL rechaza la inserción y por qué no conviene modificar facturas por SQL
 
 **Creación de vistas_comerciales:**
 
 ![Captura desde 2026-12-10 14-09-49.png](CAPTURAS-SXE-TAREA14/Captura%20desde%202026-12-10%2014-09-49.png)
 
-**Inserción de la primera vista:**
+**Inserción de la 1º vista:**
 
 ![Captura desde 2026-12-10 14-29-11.png](CAPTURAS-SXE-TAREA14/Captura%20desde%202026-12-10%2014-29-11.png)
 
-****
+**Inserción de la 2º vista:**
+
+![3.png](CAPTURAS-SXE-TAREA14/3.png)
+
+**Inserción de la 3º vista:**
+
+![4.png](CAPTURAS-SXE-TAREA14/4.png)
+
+**Update:**
+
+![5.png](CAPTURAS-SXE-TAREA14/5.png)
+
+**Delete:**
+
+![6.png](CAPTURAS-SXE-TAREA14/6.png)
+
+**Insert con id no apto y error:**
+
+![7.png](CAPTURAS-SXE-TAREA14/7.png)
+
+**Empresa Azure para modificar su dominio:**
+
+![8.png](CAPTURAS-SXE-TAREA14/8.png)
+
+**Dominio modíficado:**
+
+![9.png](CAPTURAS-SXE-TAREA14/9.png)
+
+**Confirmación en Odoo**
+
+![10.png](CAPTURAS-SXE-TAREA14/10.png)
 
 ### EJERCICIO 4. RENDIMIENTO. captura de docker stats mientras se crea la tabla y de los dos EXPLAIN ANALYZE. En el README:
 ### ● Una tabla con el tipo de recorrido y el Execution Time, sin índice y con índice;
 ### ● Cuánto tardaron R1 y el CREATE INDEX (pgAdmin lo indica abajo al terminar cada sentencia);
 ### ● Una conclusión de dos líneas: ¿qué contenedor consumió más CPU y memoria durante la carga y qué cuesta tener un índice?
+
+**docker stats:**
+
+![12.png](CAPTURAS-SXE-TAREA14/12.png)
+
+**Tabla de prueba:**
+
+![14.png](CAPTURAS-SXE-TAREA14/14.png)
+
+**Stats después de la inserción:**
+
+![13.png](CAPTURAS-SXE-TAREA14/13.png)
+
+**Busca sin índice:**
+
+![15.png](CAPTURAS-SXE-TAREA14/15.png)
+
+**Busca con índice:**
+
+![16.png](CAPTURAS-SXE-TAREA14/16.png)
+
+**Busca sin índice**
+
+![18.png](CAPTURAS-SXE-TAREA14/18.png)
+
 
 ### INCIDENCIAS
 
