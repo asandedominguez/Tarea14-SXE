@@ -159,7 +159,7 @@ resumen varchar(200),
 pedido_conseguido boolean default false
 );
 
-**Inserción de la 1º vista:**
+**Inserción de la 1º visita:**
 
 ![Captura desde 2026-12-10 14-29-11.png](CAPTURAS-SXE-TAREA14/Captura%20desde%202026-12-10%2014-29-11.png)
 
@@ -168,7 +168,7 @@ pedido_conseguido) values ((select id
 from res_partner where name = 'OpenWood' limit 1), '10-05-2026',
 'visita de cliente prestigioso', false)
 
-**Inserción de la 2º vista:**
+**Inserción de la 2º visita:**
 
 ![3.png](CAPTURAS-SXE-TAREA14/3.png)
 
@@ -178,7 +178,7 @@ values ((select id from res_partner
 where name = 'Acme Corporation' limit 1),
 '12-06-2026', 'presentación de la nueva marca', false)
 
-**Inserción de la 3º vista:**
+**Inserción de la 3º visita:**
 
 ![4.png](CAPTURAS-SXE-TAREA14/4.png)
 
@@ -282,17 +282,15 @@ Porque se saltarían las reglas que añade Odoo de forma automática al modifica
 
 **Conclusión:**
 
-**Conclusión:**
-
 El contenedor que más recursos consumió durante la carga fue odoo19-db-1, alcanzando un 92,41% de uso de CPU, y 270,8 MiB de RAM. Aunque los índices aceleran mucho las búsquedas, mantenerlos ocupa mucho espacio y memoria, y afecta a la velocidad de las operaciones, ya que el índice se tiene que modificar cada vez que se actualiza un dato.
 
 ### INCIDENCIAS
 
-| Error                                | Causa                                                                                        | Solución                                                                                                                                 |
-|--------------------------------------|----------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------|
+| Error                                | Causa                                                                                        | Solución                                                                                                                               |
+|--------------------------------------|----------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------|
 | Errores de sintaxis en las consultas | Instrucciones mal escritas/Falta de ;                                                        | Revisar bien la instruccion completas y consultar la sintaxis de los ficheros mostrados en la práctica/Sintaxis básica mostrada por la IA |
 | Ejecutar las instrucciones en la base de datos incorrecta | No revisar en que ventana esta abierta la Query Tool                                         | Verificar la base de datos en la que se esta haciendo, y si es necesario abrir otra Query Tool para que corresponda con la correcta |
-| Consulta devuelve mas de una fila | Algunas subconsultas devolvían más de un resultado al no limitar cuantos registros podía dar | Añadir la utilidad limit = 1 que hace esto mismo |
+| Consulta devuelve mas de una fila | Algunas subconsultas devolvían más de un resultado al no limitar cuantos registros podía dar | Añadir la utilidad limit 1 que hace esto mismo |
 
 ### DECLARACIÓN DE USO DE IA
 
