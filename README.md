@@ -46,7 +46,7 @@ UNION ALL SELECT 'adjuntos', count(*) FROM ir_attachment;
 
 **1º Consulta:**
 
-![Captura desde 2026-12-10 10-28-20.png](CAPTURAS-SXE-TAREA14/Captura%20desde%202026-12-10%2010-28-20.png)
+![1º.png](CAPTURAS-SXE-TAREA14/1%C2%BA.png)
 
 SQL: 
 
@@ -137,6 +137,8 @@ Con la columna accont_move seleccionada se accedió en el siguiente menú a SQL:
 ![Captura desde 2026-12-11 10-00-14.png](CAPTURAS-SXE-TAREA14/Captura%20desde%202026-12-11%2010-00-14.png)
 
 **Columna que enlaza una persona son una empresa:**
+
+![Captura desde 2026-12-11 10-05-12.png](CAPTURAS-SXE-TAREA14/Captura%20desde%202026-12-11%2010-05-12.png)
 
 ### EJERCICIO 3. MODIFICACIÓN. las sentencias necesarias para llevar a cabo este apartado, con capturas del resultado, del error de clave foránea y de la ficha modificada en Odoo Explica en el README, en dos o tres líneas, por qué PostgreSQL rechaza la inserción y por qué no conviene modificar facturas por SQL
 
