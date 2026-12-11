@@ -134,13 +134,17 @@ Con la columna accont_move seleccionada se accedió en el siguiente menú a SQL:
 
 ![Captura desde 2026-12-11 10-00-14.png](CAPTURAS-SXE-TAREA14/Captura%20desde%202026-12-11%2010-00-14.png)
 
+1 -> **account_move** (a través de auto_post_origin_id)
+
+2 -> **utm_campaign** (a través de campaign_id)
+
+3 -> **res_partner** (a través de commercial_partner_id)
+
 **Columna que enlaza una persona son una empresa:**
 
 ![Captura desde 2026-12-11 10-05-12.png](CAPTURAS-SXE-TAREA14/Captura%20desde%202026-12-11%2010-05-12.png)
 
-**3 tablas que se relacionan con account_move:**
-
-![Captura desde 2026-12-11 10-00-14.png](CAPTURAS-SXE-TAREA14/Captura%20desde%202026-12-11%2010-00-14.png)
+Dentro de la tabla res_partner, la columna que enlaza una persona de contacto con su empresa es **parent_id**
 
 ### EJERCICIO 3. MODIFICACIÓN. las sentencias necesarias para llevar a cabo este apartado, con capturas del resultado, del error de clave foránea y de la ficha modificada en Odoo Explica en el README, en dos o tres líneas, por qué PostgreSQL rechaza la inserción y por qué no conviene modificar facturas por SQL
 
